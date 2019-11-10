@@ -5,7 +5,7 @@
 * [Het concept](https://github.com/MohamadAlGhorani/functional-programming/wiki/Het-concept)
 * [Data en SPARQUL query](https://github.com/MohamadAlGhorani/functional-programming/wiki/Data-en-SPARQUL-query)
 * [Data opschonen](https://github.com/MohamadAlGhorani/functional-programming/wiki/Data-opschonen)
-* [Data ophalen en functional programming](https://github.com/MohamadAlGhorani/functional-programming/wiki/Data-ophalen---functional-programming)
+* [Data ophalen en functional programming](https://github.com/MohamadAlGhorani/functional-programming/wiki/Data-ophalen-en-functional-programming)
 
 **Tweede week**
 
