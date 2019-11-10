@@ -1,0 +1,111 @@
+Nadat ik mijn queries heb geschreven wilde ik de data gaan binnen halen. Ik heb geprobeerd om zo functioneel mogelijk mijn code te schrijven door mijn code in een paar functie te schrijven. Elke functie doet return zodat de data mee kan gaan tussen de functies zodat ik een Array kan krijgen met alle resultaten er in van de 20 keer queries uitvoeren.
+Eerst heb ik mijn eindpoint, categroieLenght en de query die de categorie ophaalt met de aantal objecten er in
+```
+const eindpoint = "https://api.data.netwerkdigitaalerfgoed.nl/datasets/ivo/NMVW/services/NMVW-22/sparql";
+const categorieLength = 19
+const categorieQuery = `
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX dc: <http://purl.org/dc/elements/1.1/>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+# tel aantallen per materiaal
+SELECT ?categoryLabel ?category (COUNT(?allChos) AS ?choCount) WHERE {
+  ?cho edm:isRelatedTo <https://hdl.handle.net/20.500.11840/termmaster2802> .
+  <https://hdl.handle.net/20.500.11840/termmaster2802> skos:narrower ?category .
+  ?category skos:prefLabel ?categoryLabel .
+  ?category skos:narrower* ?allChos .
+}
+  
+GROUP BY ?categoryLabel ?category
+ORDER BY DESC(?choCount)`;
+```
+Daarna heb ik fetch gedaan door de volgende functie te gebruiken. Deze functie returnt de data
+deze functie kan herbruikbaar zijn voor elke query.
+```
+function runQuery(url, query) {
+    return fetch(url + "?query=" + encodeURIComponent(query) + "&format=json")
+        .then(res => res.json())
+        .then(data => data.results.bindings)
+        .catch(error => {
+            console.log(error)
+        })
+}
+```
+Om de tien voorkomende landen per categorie te halen moet ik een query 19 keer uitvoeren om de landen te krijgen per categorie. Daarom heb ik de termmaster url mee gegeven als waarde van de resultaat van de eerste fetch van de eerste query die de categorieen ophaalt. Ik heb een functie geschreven die de waarde (category) meekrijgt. Deze functie returnt de query die de landen ophaalt per categorie.
+```
+function getGeoQueryForCategory(category) {
+    return `
+        PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+        PREFIX dc: <http://purl.org/dc/elements/1.1/>
+        PREFIX dct: <http://purl.org/dc/terms/>
+        PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+        PREFIX edm: <http://www.europeana.eu/schemas/edm/>
+        PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+        # tel aantallen per materiaal
+        SELECT ?subcategorie ?geoLabel (COUNT(?cho) AS ?choCount) WHERE {
+        # haal van een term in de thesaurus de subcategorieen op
+        **${category} **skos:narrower* ?subcategorie .
+        # haal de objecten van deze subcategorieen en het materiaal
+        ?cho edm:isRelatedTo ?subcategorie .
+        ?cho dct:spatial ?geo .
+        # haal het Label op van materiaal
+        ?geo skos:prefLabel ?geoLabel .
+        }
+        GROUP BY ?subcategorie ?geoLabel
+        ORDER BY DESC(?choCount)
+        LIMIT 10`;
+}
+```
+Daarna heb ik de eerste query (categorieen ophalen) uitgevoerd door de functie runQuery te gebruiken. Nadat ik de functie uitvoer wilde ik een andere functie roepen die loopData heet. deze functie wordt geropt nadat de runQuery functie klaar is en heeft de data binnen.
+```
+runQuery(eindpoint, categorieQuery)
+    .then(data => {
+        const prettyData = loopData(data)
+
+        console.log(prettyData)
+    })
+```
+Deze functie gaat per categorie een query uitvoeren om de landen per categorie te krijgen. 
+Ik maak ook gebruik van .reduce() zodat ik een nieuw Array en huidige Array te maken zodat ik uiteindelijk een Array krijg die de alle resultaten heeft.
+Ik roep mapData() die de data heeft met nieuwe proporties namen en schoon result.
+Daarna gebruik ik runQuery functie weer zodat ik per termmaster een query uitvoeren die de data(landen) haalt.
+Daarna maak ik nieuwe proportie aan en zet ik het in de currentItem(voor elke object in de data die uit mapData functie komt) en deze proportie bevat het resultaat van de nieuwe fetch van de alle queries die de landen haalt en gaat het per categorie eigen landen neerzetten onder de naam landen.
+**Data.reduce((newArray, objectInDeData)=>{}[])** is een heel handig methode om een lijst te manipuleren. 
+```
+function loopData(data) {
+    const mapDataVanCategorien = mapData(data)
+    return mapDataVanCategorien.reduce((newData, currentItem) => {
+        runQuery(eindpoint, getGeoQueryForCategory(currentItem.category))
+            .then(data => {
+                currentItem.landen = data
+                    .map(item => {
+                        return {
+                            gebiedLabel: item.geoLabel.value,
+                            aantalObjInGebied: item.choCount.value
+                        }
+                    })
+
+                newData.push(currentItem)
+            })
+
+        return newData
+    }, [])
+}
+
+function mapData(data) {
+    return data.map(item => {
+        return {
+            category: `<${item.category.value}>`,
+            categoryLabel: item.categoryLabel.value,
+            countObj: item.choCount.value,
+        }
+    })
+}
+```
+Je kan de hele javascript bestand vinden onder de naam app.js in de scripts map.
+De uiteindelijk resultaat in de console.
+
+<img width="496" alt="Screenshot 2019-11-10 at 21 58 39" src="https://user-images.githubusercontent.com/45425087/68550687-4eb42d80-0405-11ea-8f5f-881b35c3567e.png">
+
