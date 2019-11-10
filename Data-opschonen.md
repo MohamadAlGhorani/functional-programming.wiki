@@ -45,7 +45,7 @@ function niceData(data) {
             .toUpperCase()
         )
         .filter(item => item !== "" && (/^((0x){0,1}|#{0,1})([0-9A-F]{8}|[0-9A-F]{6})$/).test(item))
-        .map((item) => item(0) !== "#" ? item = "#" + item : item);
+        .map((char) => char.charAt(0) !== "#" ? item = "#" + char : char);
     console.log(newData)
     return newData
 }
