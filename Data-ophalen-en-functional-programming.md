@@ -73,6 +73,7 @@ Ik roep mapData() die de data heeft met nieuwe proporties namen en schoon result
 Daarna gebruik ik runQuery functie weer zodat ik per termmaster een query uitvoeren die de data(landen) haalt.
 Daarna maak ik nieuwe proportie aan en zet ik het in de currentItem(voor elke object in de data die uit mapData functie komt) en deze proportie bevat het resultaat van de nieuwe fetch van de alle queries die de landen haalt en gaat het per categorie eigen landen neerzetten onder de naam landen.
 **Data.reduce((newArray, objectInDeData)=>{}[])** is een heel handig methode om een lijst te manipuleren. 
+reduce geeft je meer control op een lijst omdat hij de huidige objects van de data die je aan het manipuleren bent opslaat. Reduce geeft een Array terug als resultaat en heeft een callback functie zoals .map, .filer, .reject en .find 
 ```
 function loopData(data) {
     const mapDataVanCategorien = mapData(data)
@@ -108,4 +109,5 @@ Je kan de hele javascript bestand vinden onder de naam app.js in de scripts map.
 De uiteindelijk resultaat in de console.
 
 <img width="496" alt="Screenshot 2019-11-10 at 21 58 39" src="https://user-images.githubusercontent.com/45425087/68550687-4eb42d80-0405-11ea-8f5f-881b35c3567e.png">
+
 
