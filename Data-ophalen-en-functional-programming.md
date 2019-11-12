@@ -91,7 +91,7 @@ function loopData(data) {
                 newData.push(currentItem)
             })
 
-        return newData
+        return mapDataVanCategorien
     }, [])
 }
 
