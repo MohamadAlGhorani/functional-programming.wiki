@@ -1,3 +1,4 @@
+Ik heb geprobeerd om zo functioneel mogelijk mijn code te schrijven door mijn code in een paar functie te schrijven. Elke functie doet return zodat de data mee kan gaan tussen de functies.
 Ik heb data gebruikt van onze klas om  het opschonen opdracht te maken omdat voor mijn concept zijn e data die ik nodig heb schoon.
 
 ## data format 
