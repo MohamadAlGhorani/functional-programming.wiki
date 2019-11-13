@@ -87,8 +87,6 @@ function loopData(data) {
                             aantalObjInGebied: item.choCount.value
                         }
                     })
-
-                newData.push(currentItem)
             })
 
         return mapDataVanCategorien
