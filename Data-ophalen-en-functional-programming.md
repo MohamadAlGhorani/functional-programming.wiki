@@ -60,13 +60,15 @@ function getGeoQueryForCategory(category) {
     ORDER BY DESC(?choCount)`;
 }
 ```
-Daarna heb ik de eerste query (categorieen ophalen) uitgevoerd door de functie runQuery te gebruiken. Nadat ik de functie uitvoer wilde ik een andere functie roepen die loopData heet. deze functie wordt geropt nadat de runQuery functie klaar is en heeft de data binnen.
+Daarna heb ik de eerste query (categorieen ophalen) uitgevoerd door de functie runQuery te gebruiken. Nadat ik de functie uitvoer wilde ik een andere functie roepen die loopData heet. deze functie wordt geropt nadat de runQuery functie klaar is en heeft de data binnen. Daarna nadat de loopData klaar is, wordt koppelData functie geropt die de visualisatie maakt en de data koppelt aan de piechart.
 ```javascript
 runQuery(eindpoint, categorieQuery)
     .then(data => {
         const prettyData = loopData(data)
-
-        console.log(prettyData)
+        return prettyData
+    })
+    .then(data => {
+        koppelData(data)
     })
 ```
 Deze functie gaat per categorie een query uitvoeren om de continenten per categorie te krijgen. 
