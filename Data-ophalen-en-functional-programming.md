@@ -1,5 +1,5 @@
 Nadat ik mijn queries heb geschreven wilde ik de data gaan binnen halen. Ik heb geprobeerd om zo functioneel mogelijk mijn code te schrijven door mijn code in een paar functie te schrijven. Elke functie doet return zodat de data mee kan gaan tussen de functies zodat ik een Array kan krijgen met alle resultaten er in van de 20 keer queries uitvoeren.
-Eerst heb ik mijn eindpoint, categroieLenght en de query die de categorie ophaalt met de aantal objecten er in
+Eerst heb ik mijn eindpoint, categroieLenght en de query die de categorie ophaalt met de aantal objecten er in, in variabelen opgeslagen
 ``` javascript
 const eindpoint = "https://api.data.netwerkdigitaalerfgoed.nl/datasets/ivo/NMVW/services/NMVW-22/sparql";
 const categorieLength = 19
