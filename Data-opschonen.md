@@ -8,7 +8,7 @@ Nadat ik de css bestand naar een json bestand heb omgezet, heb ik de json bestan
 
 eerst heb fetch gedaan voor de json bestand 
 en een functie gepoept getUglyData(data) die de data meekrijgt als parameter.
-```
+``` javascript
 (function request() {
     fetch("enquete.json")
         .then(function (response) {
@@ -22,7 +22,7 @@ en een functie gepoept getUglyData(data) die de data meekrijgt als parameter.
 getUlydata function  pakt de variabel die ik nodig heb van de data die ik ga opschonen in deze opdracht
 Ik heb .map methode gebruikt om een loopt te maken die de variabel pakt van de json bestand(all data).
 Deze functie doet een return deze return is een functie niceData(data);
-```
+```javascript
 function getUglyData(jsonObj) {
     let data = jsonObj
         .map(item => item["Kleur haar (HEX code)"]);
@@ -37,7 +37,7 @@ Om de data te schonen en te filteren heb ik .filter() en .test() methoden gebrui
 Deze regex is hexcode color regex.
 Nadat ik de data heb gefilterd wilde ik # toevoegen bij de data die geen # heeft zodat mij  resultaat consistent kan zijn.
 Om dat te doen heb ik .map() gebruikt om door de gefilterd data te lopen. Daarna heb ik .charAt() methode gebruikt om de eerste character te kunnen selecteren en te checken of die een # is of niet. deze check heb ik gedaan door ? : te gebruiken. Als er geen # is heb ik de # toegevoegd aan het begin van elke item van de gefilterd data anders zet ik de item terug.
-```
+```javascript
 function niceData(data) {
     let newData = data
         .map(item => item
