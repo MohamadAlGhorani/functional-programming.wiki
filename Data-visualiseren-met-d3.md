@@ -1,5 +1,5 @@
-Om de Data te visualiseren heb ik d3 library gebruikt.
-Eerst wat ik gedaan heb heb ik door documentatie geklikt om een idee te krijgen hoe het werkt. Daarna heb ik exempels bekeken die op de site staan van d3. ik was eigenlijk verbaasd hoeveel je dingen kan doen met d3 en hoe breed d3 is.
+Om de Data te visualiseren heb ik [d3 library](https://d3js.org) gebruikt.
+Eerst wat ik gedaan heb heb ik door [documentatie](https://github.com/d3/d3/wiki) geklikt om een idee te krijgen hoe het werkt. Daarna heb ik [exempels](https://github.com/d3/d3/wiki/Gallery) bekeken die op de site staan van d3. ik was eigenlijk verbaasd hoeveel je dingen kan doen met d3 en hoe breed d3 is.
 Voor mijn concept wil ik een piechart bouwen. Dus ik heb daar gekeken naar een voorbeelden van een piecahrt. Daarna heb ik een tutorial gekeken [tutorial](https://www.youtube.com/watch?v=kK5kKA-0PUQ).
 van deze tutorial heb ik geleerd hoe ik de piechart kan maken en wat ik nodig heb om dat te doen.
 om een piechart te maken moet er al arc gemaakt worden. Daarnaast vond ik de transition heel leuk die in de tutorial is. dus die heb ik nagemaakt.
