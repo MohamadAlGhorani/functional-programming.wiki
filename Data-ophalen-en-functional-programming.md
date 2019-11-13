@@ -33,7 +33,7 @@ function runQuery(url, query) {
         })
 }
 ```
-Om de tien voorkomende landen per categorie te halen moet ik een query 19 keer uitvoeren om de landen te krijgen per categorie. Daarom heb ik de termmaster url mee gegeven als waarde van de resultaat van de eerste fetch van de eerste query die de categorieen ophaalt. Ik heb een functie geschreven die de waarde (category) meekrijgt. Deze functie returnt de query die de landen ophaalt per categorie.
+Om de continenten per categorie te halen moet ik een query 19 keer uitvoeren om de continenten te krijgen per categorie. Daarom heb ik de termmaster url mee gegeven als waarde van de resultaat van de eerste fetch van de eerste query die de categorieen ophaalt. Ik heb een functie geschreven die de waarde (category) meekrijgt. Deze functie returnt de query die de continenten ophaalt per categorie.
 ``` javascript
 function getGeoQueryForCategory(category) {
     return `
@@ -69,7 +69,7 @@ runQuery(eindpoint, categorieQuery)
         console.log(prettyData)
     })
 ```
-Deze functie gaat per categorie een query uitvoeren om de landen per categorie te krijgen. 
+Deze functie gaat per categorie een query uitvoeren om de continenten per categorie te krijgen. 
 Ik maak ook gebruik van .reduce() zodat ik een nieuw Array en huidige Array te maken zodat ik uiteindelijk een Array krijg die de alle resultaten heeft.
 Ik roep mapData() die de data heeft met nieuwe proporties namen en schoon result.
 Daarna gebruik ik runQuery functie weer zodat ik per termmaster een query uitvoeren die de data(landen) haalt.
@@ -82,7 +82,7 @@ function loopData(data) {
     return mapDataVanCategorien.reduce((newData, currentItem) => {
         runQuery(eindpoint, getGeoQueryForCategory(currentItem.category))
             .then(data => {
-                currentItem.landen = data
+                currentItem.continenten = data
                     .map(item => {
                         return {
                             gebiedLabel: item.geoLabel.value,
@@ -107,7 +107,7 @@ function mapData(data) {
 ```
 Je kan de hele javascript bestand vinden onder de naam app.js in de scripts map.
 De uiteindelijk resultaat in de console.
+<img width="499" alt="Screenshot 2019-11-13 at 14 55 44" src="https://user-images.githubusercontent.com/45425087/68770112-d5dfec00-0625-11ea-9c06-02565f21901b.png">
 
-<img width="496" alt="Screenshot 2019-11-10 at 21 58 39" src="https://user-images.githubusercontent.com/45425087/68550687-4eb42d80-0405-11ea-8f5f-881b35c3567e.png">
 
 
