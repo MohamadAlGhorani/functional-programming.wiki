@@ -107,6 +107,7 @@ function mapData(data) {
 ```
 Je kan de hele javascript bestand vinden onder de naam app.js in de scripts map.
 De uiteindelijk resultaat in de console.
+
 <img width="499" alt="Screenshot 2019-11-13 at 14 55 44" src="https://user-images.githubusercontent.com/45425087/68770112-d5dfec00-0625-11ea-9c06-02565f21901b.png">
 
 
