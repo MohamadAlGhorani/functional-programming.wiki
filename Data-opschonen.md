@@ -1,7 +1,7 @@
 Ik heb data gebruikt van onze klas om  het opschonen opdracht te maken omdat voor mijn concept zijn e data die ik nodig heb schoon.
 
 ## data format 
-De data die ik heb is ckv bestand om het data te kunnen opschonen moest ik eerst de data omzetten naar json bestand en data heb ik gedaan door een [converter](http://www.convertcsv.com/json-to-csv.htm) te gebruiken.
+De data die ik heb is csv bestand om het data te kunnen opschonen moest ik eerst de data omzetten naar json bestand en data heb ik gedaan door een [converter](http://www.convertcsv.com/json-to-csv.htm) te gebruiken.
 Nadat ik de css bestand naar een json bestand heb omgezet, heb ik de json bestand toegevoegd aan mijn files in mijn project. voor privacy heb ik deze bestand in mijn gitignore neergezet. 
 
 ## Data opschonen 
