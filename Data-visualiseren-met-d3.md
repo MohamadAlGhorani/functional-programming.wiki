@@ -43,7 +43,7 @@ const svg = d3.select("#dashboard").append("svg")
 
 Daarna heb ik een functie geschreven die de data koppelt aan de piechart:
 ``` javascript 
-function koppelData(data) {
+function makePieChart(data) {
     // parse the  data
     console.dir(data)
     data.forEach(function (d) {
