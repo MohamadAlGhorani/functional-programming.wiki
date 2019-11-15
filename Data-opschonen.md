@@ -34,10 +34,6 @@ Nadat ik de variabel heb gepakt van de data heb ik een functie geschreven die da
 Deze functie maakt gebruik van ```.map``` methode om door de alle data van de variabel die ik gekozen heb te lopen.
 Daarna heb ik ```.toString()``` methode gebruikt omdat in de data zijn er data die numeriek is. ik heb dat gedaan zodat ik ```.toUpperCase()``` methode kan gebruiken.
 Ik heb```.toUpperCase()``` methode gebruikt omdat ik een regex heb gebruikt die alleen maar oppercase letters accepteert. Op deze manier zorgde ik dat mijn resultaat hoog is.
-Om de data te schonen en te filteren heb ik ```.filter()``` en ```.test()``` methoden gebruikt. ```.filter()```methode checkt op alle data of er iets in is en neemt de data die de test past van ```.test() ``` methode op de regex. 
-Deze regex is hexcode color regex.
-Nadat ik de data heb gefilterd wilde ik ```#``` toevoegen bij de data die geen ```#``` heeft zodat mij  resultaat consistent kan zijn.
-Om dat te doen heb ik ```.map()``` gebruikt om door de gefilterd data te lopen. Daarna heb ik ```.charAt()``` methode gebruikt om de eerste character te kunnen selecteren en te checken of die een ```#``` is of niet. deze check heb ik gedaan door ```? :``` te gebruiken. Als er geen ```#``` is heb ik de ```#``` toegevoegd aan het begin van elke item van de gefilterd data anders zet ik de item terug.
 ```javascript
 
 function niceData(data) {
@@ -47,12 +43,17 @@ function niceData(data) {
     )
     return transformData(dataString)
 }
+```
+Om de data te schonen en te filteren heb ik ```.filter()``` en ```.test()``` methoden gebruikt. ```.filter()```methode checkt op alle data of er iets in is en neemt de data die de test past van ```.test() ``` methode op de regex. 
+Deze regex is hexcode color regex.
+Nadat ik de data heb gefilterd wilde ik ```#``` toevoegen bij de data die geen ```#``` heeft zodat mij  resultaat consistent kan zijn.
+Om dat te doen heb ik ```.map()``` gebruikt om door de gefilterd data te lopen. Daarna heb ik ```.charAt()``` methode gebruikt om de eerste character te kunnen selecteren en te checken of die een ```#``` is of niet. deze check heb ik gedaan door ```? :``` te gebruiken. Als er geen ```#``` is heb ik de ```#``` toegevoegd aan het begin van elke item van de gefilterd data anders zet ik de item terug.
 
+```javascript
 function transformData(data) {
     const newData = data
         .filter(item => item !== "" && (/^((0x){0,1}|#{0,1})([0-9A-F]{8}|[0-9A-F]{6})$/).test(item))
         .map((char) => char.charAt(0) !== "#" ? item = "#" + char : char);
-    console.log(newData)
     return newData
 }
 ```
