@@ -1,10 +1,9 @@
-Om de Data te visualiseren heb ik [d3 library](https://d3js.org) gebruikt.
-Eerst wat ik gedaan heb heb ik door [documentatie](https://github.com/d3/d3/wiki) geklikt om een idee te krijgen hoe het werkt. Daarna heb ik [exempels](https://github.com/d3/d3/wiki/Gallery) bekeken die op de site staan van d3. ik was eigenlijk verbaasd hoeveel je dingen kan doen met d3 en hoe breed d3 is.
-Voor mijn concept wil ik een piechart bouwen. Dus ik heb daar gekeken naar een voorbeelden van een piecahrt. Daarna heb ik een tutorial gekeken [tutorial](https://www.youtube.com/watch?v=kK5kKA-0PUQ).
-van deze tutorial heb ik geleerd hoe ik de piechart kan maken en wat ik nodig heb om dat te doen.
-om een piechart te maken moet er al arc gemaakt worden. Daarnaast vond ik de transition heel leuk die in de tutorial is. dus die heb ik nagemaakt.
+Om de Data te visualiseren heb ik [d3 library](https://d3js.org) gebruikt. Wat ik eerst gedaan heb, heb ik door de [documentatie](https://github.com/d3/d3/wiki) geklikt om een idee te krijgen hoe het werkt. Daarna heb ik [exampels](https://github.com/d3/d3/wiki/Gallery) bekeken die op de site staan van D3. ik was eigenlijk verbaasd hoeveel je dingen kan doen met D3 en hoe breed D3 is.
+Voor mijn concept wil ik een pie-chart bouwen. Dus ik heb daar gekeken naar voorbeelden van een pie-cahrt. Daarna heb ik een [tutorial](https://www.youtube.com/watch?v=kK5kKA-0PUQ) gekeken .
+van deze tutorial heb ik geleerd hoe ik de pie-chart kan maken en wat ik nodig heb om dat te doen.
+Om een piechart te maken moet er arc gemaakt worden. Daarnaast vond ik de transition heel leuk die in de tutorial is, dus die heb ik nagemaakt.
 
-Eerst heb ik variabelen aangemaakt deze variabel zijn eigenlijk de setup voor mijn visualisatie.
+Eerst heb ik variabelen aangemaakt deze variabel zijn de setup voor mijn visualisatie.
 ``` javascript 
 //margin, width and height and raduis for teh circle
 const margin = {
