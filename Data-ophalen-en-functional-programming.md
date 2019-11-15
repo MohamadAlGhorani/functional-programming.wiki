@@ -111,9 +111,9 @@ De uiteindelijk resultaat in de console.
 
 ## Safari error
 
-Nadat ik klaar was met de donut chart bouwen wilde ik met de bar chart beginnen voor de interactie van de volgende opdracht. En toen wilde ik navigeren naar de continenten in mijn data resultaat. In safari kon ik dat niet doen en ik kreeg undefined in mijn console als ik bijvoorbeeld dit doen. console.log(data[0].continenten). 
-Maar als ik in safari console.log(data) doen dan krijg ik netjes de goede data terug kijk naar de afbeelding.
-dus ik kan in mijn resultaat zien dat continenten erin is maar het probleem dus als ik wil navigeren naar continenten krijg ik undefined.
+Nadat ik klaar was met de donut chart bouwen wilde ik met de bar chart beginnen voor de interactie van de volgende opdracht. En toen wilde ik navigeren naar de continenten in mijn data resultaat. In safari kon ik dat niet doen en ik kreeg undefined in mijn console als ik bijvoorbeeld dit typ: console.log(data[0].continenten). 
+Maar als ik in safari console.log(data) doe, dan krijg ik netjes de goede data terug kijk naar de afbeelding.
+dus ik kan in mijn resultaat zien dat continenten bestaan, maar het probleem is dus als ik wil navigeren naar continenten krijg ik undefined.
  
 <img width="499" alt="Screenshot 2019-11-13 at 14 55 44" src="https://user-images.githubusercontent.com/45425087/68770112-d5dfec00-0625-11ea-9c06-02565f21901b.png">
 
@@ -121,9 +121,9 @@ Maar in chrome kreeg ik de continenten netjes terug. Dus ik wilde weten waarom i
 Continenten worden toegevoegd aan mijn resultaat in de loopData functie dus ik heb voor alles in dat functie console.log gedaan zodat ik kan zien waar het fout ging.
 
 Daarna zat ik met Kris en we hebben samen de volgende oplossing ervoor gebruikt, zodat we zeker weten dat de data in de resultaat goed terecht komt.
-We hebben dus async await gebruikt om de issue te voorkomen. het probleem volgens mij was dat in safari worden de continenten niet mee gestuurd worden. 
+We hebben dus async await gebruikt om de issue te voorkomen. het probleem volgens mij was dat in safari worden de continenten niet meegestuurd. 
 
-dus ik heb mapData functie die ik eerder uitgelegd heb, in de loopData functie neergezet. en daarna wanneer ik reduce heb gebruikt heb ik daarvoor async neergezet zodat ik await kan gebruiken. Dus alles na await moet wachten tot de runQuery klaar is met data binnen halen en dan de continenten toevoegen aan elke object in de data.
+dus ik heb mapData functie die ik eerder uitgelegd heb, in de loopData functie neergezet. en daarna wanneer ik reduce heb gebruikt heb ik daarvoor async neergezet zodat ik await kan gebruiken. Dus continentenVoorCurrentItem  moet wachten tot de runQuery klaar is met data binnen halen en dan de continenten toevoegen aan elke object in de data.
 en voordat ik return heb gedaan voor dataToreturn. moet dataToreturn wachten op de resultaat van de reduce methode (newData).
 Op deze manier zorgde ik dat het nergens fout gaat en wist ik zeker dat alles nu meegestuurd wordt in de return. 
 Het is nu misschien minder functioneel code is maar daar heb ik nog veel van geleerd en heb ik async await toegepast. async en await zijn krachtig en geeft je meer controle over wie op wie moet wachten in de functie. 
