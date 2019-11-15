@@ -90,7 +90,7 @@ function makePieChart(data) {
 }
 ```
 Om de animatie te laten werken moet ik eerst alle waardes op 0 zetten zodat de transition werkt.
-daarom heb ik de volgende functie geschreven.
+daarom heb ik de volgende functie gebruikt van de tutorial.
 ``` javascript
 // functie die zorgt dat alles op 0 staat voor dat de data binnen komt zodat de animatie werkt van de pie cahrt
 function pieTween(b) {
