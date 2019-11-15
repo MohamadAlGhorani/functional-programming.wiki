@@ -63,7 +63,7 @@ function getGeoQueryForCategory(category) {
 Daarna heb ik de eerste query (categorieen ophalen) uitgevoerd door de functie runQuery te gebruiken. Nadat ik de functie uitvoer wilde ik een andere functie roepen die ```loopData``` heet. deze functie wordt geropt nadat de ```runQuery``` functie klaar is en heeft de data binnen. Daarna nadat de ```loopData``` klaar is, wordt ```makePieChart``` functie geropt die de visualisatie maakt en de data koppelt aan de piechart.
 ```javascript
 runQuery(eindpoint, categorieQuery)
-    .then(loopData(data))
+    .then(loopData)
     .then(prettyData => {
         makePieChart(prettyData)
     })
