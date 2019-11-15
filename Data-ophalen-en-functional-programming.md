@@ -123,9 +123,11 @@ Continenten worden toegevoegd aan mijn resultaat in de loopData functie dus ik h
 Daarna zat ik met Kris en we hebben samen de volgende oplossing ervoor gebruikt, zodat we zeker weten dat de data in de resultaat goed terecht komt.
 We hebben dus ```async await``` gebruikt om de issue te voorkomen. het probleem volgens mij was dat in safari worden de continenten niet meegestuurd. 
 
-dus ik heb ```mapData``` functie die ik eerder uitgelegd heb, in de ```loopData``` functie neergezet. en daarna wanneer ik reduce heb gebruikt heb ik daarvoor ```async``` neergezet zodat ik ```await``` kan gebruiken. Dus ```continentenVoorCurrentItem```  moet wachten tot de ```runQuery``` klaar is met data binnen halen en dan de continenten toevoegen aan elke object in de data.
-Voordat ik return heb gedaan voor ```dataToreturn```. moet ```dataToreturn``` wachten op de resultaat van de reduce methode ```newData```.
-Op deze manier zorgde ik dat het nergens fout gaat en wist ik zeker dat alles nu meegestuurd wordt in de return. 
+* Dus ik heb ```mapData``` functie die ik eerder uitgelegd heb, in de ```loopData``` functie neergezet. 
+* En daarna wanneer ik reduce heb gebruikt heb ik daarvoor ```async``` neergezet zodat ik ```await``` kan gebruiken. 
+* Dus ```continentenVoorCurrentItem```  moet wachten tot de ```runQuery``` klaar is met data binnen halen en dan de continenten toevoegen aan elke object in de data.
+* Voordat ik return heb gedaan voor ```dataToreturn```. moet ```dataToreturn``` wachten op de resultaat van de reduce methode ```newData```.
+* Op deze manier zorgde ik dat het nergens fout gaat en wist ik zeker dat alles nu meegestuurd wordt in de return. 
 Het is nu misschien minder functioneel code is maar daar heb ik nog veel van geleerd en heb ik ```async await ```toegepast. async en await zijn krachtig en geeft je meer controle over wie op wie moet wachten in de functie. 
 
 ``` javascript
