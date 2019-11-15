@@ -93,7 +93,7 @@ function makePieChart(data) {
 Om de animatie te laten werken moet ik eerst alle waardes op 0 zetten zodat de transition werkt.
 daarom heb ik de volgende functie gebruikt van de tutorial.
 ``` javascript
-// functie die zorgt dat alles op 0 staat voor dat de data binnen komt zodat de animatie werkt van de pie cahrt
+// functie die zorgt dat ```b.innerRadius ``` op 0 staat voor dat de data binnen komt zodat de animatie werkt op de pie cahrt. Daarnaast zitten we de ```startAngle``` op 0 en ``` endAngle``` op 0 door ```d3.interpolate() ``` te gebruiken. Dus we starten op hoek 0 en we eindigen op de hoek 0.
 function pieTween(b) {
     b.innerRadius = 0;
     const i = d3.interpolate({
