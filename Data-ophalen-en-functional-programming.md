@@ -60,7 +60,7 @@ function getGeoQueryForCategory(category) {
     ORDER BY DESC(?choCount)`;
 }
 ```
-Daarna heb ik de eerste query (categorieen ophalen) uitgevoerd door de functie runQuery te gebruiken. Nadat ik de functie uitvoer wilde ik een andere functie roepen die loopData heet. deze functie wordt geropt nadat de runQuery functie klaar is en heeft de data binnen. Daarna nadat de loopData klaar is, wordt koppelData functie geropt die de visualisatie maakt en de data koppelt aan de piechart.
+Daarna heb ik de eerste query (categorieen ophalen) uitgevoerd door de functie runQuery te gebruiken. Nadat ik de functie uitvoer wilde ik een andere functie roepen die ```loopData``` heet. deze functie wordt geropt nadat de ```runQuery``` functie klaar is en heeft de data binnen. Daarna nadat de ```loopData``` klaar is, wordt ```makePieChart``` functie geropt die de visualisatie maakt en de data koppelt aan de piechart.
 ```javascript
 runQuery(eindpoint, categorieQuery)
     .then(loopData(data))
@@ -69,12 +69,12 @@ runQuery(eindpoint, categorieQuery)
     })
 ```
 Deze functie gaat per categorie een query uitvoeren om de continenten per categorie te krijgen. 
-Ik maak ook gebruik van .reduce() zodat ik een nieuw Array en huidige Array te maken zodat ik uiteindelijk een Array krijg die de alle resultaten heeft.
-Ik roep mapData() die de data heeft met nieuwe proporties namen en schoon result.
-Daarna gebruik ik runQuery functie weer zodat ik per termmaster een query uitvoeren die de data(landen) haalt.
-Daarna maak ik nieuwe proportie aan en zet ik het in de currentItem(voor elke object in de data die uit mapData functie komt) en deze proportie bevat het resultaat van de nieuwe fetch van de alle queries die de landen haalt en gaat het per categorie eigen landen neerzetten onder de naam landen.
-**Data.reduce((newArray, objectInDeData)=>{}[])** is een heel handig methode om een lijst te manipuleren. 
-reduce geeft je meer control op een lijst omdat hij de huidige objects van de data die je aan het manipuleren bent opslaat. Reduce geeft een Array terug als resultaat en heeft een callback functie zoals .map, .filer, .reject en .find 
+Ik maak ook gebruik van ```.reduce()``` zodat ik een nieuw Array en huidige Array te maken zodat ik uiteindelijk een Array krijg die de alle resultaten heeft.
+Ik roep ```mapData()``` die de data heeft met nieuwe proporties namen en schoon result.
+Daarna gebruik ik ```runQuery``` functie weer zodat ik per termmaster een query uitvoeren die de data(continenten) haalt.
+Daarna maak ik nieuwe proportie aan en zet ik het in de currentItem(voor elke object in de data die uit ```mapData``` functie komt) en deze proportie bevat het resultaat van de nieuwe fetch van de alle queries die de continenten haalt en gaat het per categorie eigen landen neerzetten onder de naam landen.
+```Data.reduce((newArray, objectInDeData)=>{}[])``` is een heel handig methode om een lijst te manipuleren. 
+reduce geeft je meer control op een lijst omdat hij de huidige objects van de data die je aan het manipuleren bent opslaat. Reduce geeft een Array terug als resultaat en heeft een callback functie zoals ```.map```, ```.filer```, ```.reject``` en ```.find ```
 ```javascript
 function loopData(data) {
     const mapDataVanCategorien = mapData(data)
@@ -111,22 +111,22 @@ De uiteindelijk resultaat in de console.
 
 ## Safari error
 
-Nadat ik klaar was met de donut chart bouwen wilde ik met de bar chart beginnen voor de interactie van de volgende opdracht. En toen wilde ik navigeren naar de continenten in mijn data resultaat. In safari kon ik dat niet doen en ik kreeg undefined in mijn console als ik bijvoorbeeld dit typ: console.log(data[0].continenten). 
-Maar als ik in safari console.log(data) doe, dan krijg ik netjes de goede data terug kijk naar de afbeelding.
+Nadat ik klaar was met de donut chart bouwen wilde ik met de bar chart beginnen voor de interactie van de volgende opdracht. En toen wilde ik navigeren naar de continenten in mijn data resultaat. In safari kon ik dat niet doen en ik kreeg undefined in mijn console als ik bijvoorbeeld dit typ: ```console.log(data[0].continenten)```. 
+Maar als ik in safari ```console.log(data)``` doe, dan krijg ik netjes de goede data terug kijk naar de afbeelding.
 dus ik kan in mijn resultaat zien dat continenten bestaan, maar het probleem is dus als ik wil navigeren naar continenten krijg ik undefined.
  
 <img width="499" alt="Screenshot 2019-11-13 at 14 55 44" src="https://user-images.githubusercontent.com/45425087/68770112-d5dfec00-0625-11ea-9c06-02565f21901b.png">
 
 Maar in chrome kreeg ik de continenten netjes terug. Dus ik wilde weten waarom is dat gebeurt omdat ik het heel raar gedrag vind van Safari. 
-Continenten worden toegevoegd aan mijn resultaat in de loopData functie dus ik heb voor alles in dat functie console.log gedaan zodat ik kan zien waar het fout ging.
+Continenten worden toegevoegd aan mijn resultaat in de loopData functie dus ik heb voor alles in dat functie ```console.log``` gedaan zodat ik kan zien waar het fout ging.
 
 Daarna zat ik met Kris en we hebben samen de volgende oplossing ervoor gebruikt, zodat we zeker weten dat de data in de resultaat goed terecht komt.
-We hebben dus async await gebruikt om de issue te voorkomen. het probleem volgens mij was dat in safari worden de continenten niet meegestuurd. 
+We hebben dus ```async await``` gebruikt om de issue te voorkomen. het probleem volgens mij was dat in safari worden de continenten niet meegestuurd. 
 
-dus ik heb mapData functie die ik eerder uitgelegd heb, in de loopData functie neergezet. en daarna wanneer ik reduce heb gebruikt heb ik daarvoor async neergezet zodat ik await kan gebruiken. Dus continentenVoorCurrentItem  moet wachten tot de runQuery klaar is met data binnen halen en dan de continenten toevoegen aan elke object in de data.
-Voordat ik return heb gedaan voor dataToreturn. moet dataToreturn wachten op de resultaat van de reduce methode (newData).
+dus ik heb ```mapData``` functie die ik eerder uitgelegd heb, in de ```loopData``` functie neergezet. en daarna wanneer ik reduce heb gebruikt heb ik daarvoor ```async``` neergezet zodat ik ```await``` kan gebruiken. Dus ```continentenVoorCurrentItem```  moet wachten tot de ```runQuery``` klaar is met data binnen halen en dan de continenten toevoegen aan elke object in de data.
+Voordat ik return heb gedaan voor ```dataToreturn```. moet ```dataToreturn``` wachten op de resultaat van de reduce methode ```newData```.
 Op deze manier zorgde ik dat het nergens fout gaat en wist ik zeker dat alles nu meegestuurd wordt in de return. 
-Het is nu misschien minder functioneel code is maar daar heb ik nog veel van geleerd en heb ik async await toegepast. async en await zijn krachtig en geeft je meer controle over wie op wie moet wachten in de functie. 
+Het is nu misschien minder functioneel code is maar daar heb ik nog veel van geleerd en heb ik ```async await ```toegepast. async en await zijn krachtig en geeft je meer controle over wie op wie moet wachten in de functie. 
 
 ``` javascript
 function loopData(data) {
