@@ -4,6 +4,7 @@ van deze tutorial heb ik geleerd hoe ik de pie-chart kan maken en wat ik nodig h
 Om een piechart te maken moet er arc gemaakt worden. Daarnaast vond ik de transition heel leuk die in de tutorial is, dus die heb ik nagemaakt.
 
 Eerst heb ik variabelen aangemaakt deze variabel zijn de setup voor mijn visualisatie.
+deze setup heb ik genomen van de tutorial
 ``` javascript 
 //margin, width and height and raduis for teh circle
 const margin = {
