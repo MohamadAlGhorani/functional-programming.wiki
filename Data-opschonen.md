@@ -25,7 +25,7 @@ Ik heb ```.map ```methode gebruikt om een loopt te maken die de variabel pakt va
 Deze functie doet een return deze return is een functie``` niceData(data)```;
 ```javascript
 function getUglyData(jsonObj) {
-    let data = jsonObj
+    const data = jsonObj
         .map(item => item["Kleur haar (HEX code)"]);
     return niceData(data);
 }
@@ -40,14 +40,13 @@ Nadat ik de data heb gefilterd wilde ik ```#``` toevoegen bij de data die geen `
 Om dat te doen heb ik ```.map()``` gebruikt om door de gefilterd data te lopen. Daarna heb ik ```.charAt()``` methode gebruikt om de eerste character te kunnen selecteren en te checken of die een ```#``` is of niet. deze check heb ik gedaan door ```? :``` te gebruiken. Als er geen ```#``` is heb ik de ```#``` toegevoegd aan het begin van elke item van de gefilterd data anders zet ik de item terug.
 ```javascript
 function niceData(data) {
-    let newData = data
+    const newData = data
         .map(item => item
             .toString()
             .toUpperCase()
         )
         .filter(item => item !== "" && (/^((0x){0,1}|#{0,1})([0-9A-F]{8}|[0-9A-F]{6})$/).test(item))
         .map((char) => char.charAt(0) !== "#" ? item = "#" + char : char);
-    console.log(newData)
     return newData
 }
 ```
