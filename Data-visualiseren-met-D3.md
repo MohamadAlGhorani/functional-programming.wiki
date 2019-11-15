@@ -37,7 +37,7 @@ const svg = d3.select("#dashboard").append("svg")
     .attr("height", height)
     .attr("overflow", "visible")
     .append("g")
-    .attr("transform", "translate(" + width / 2 + "," + height / 2 + ")");
+    .attr("transform", "translate(" + width / 2 + "," + height / 2 + ")"); // to center the piechart
 
 ```
 
@@ -53,41 +53,41 @@ function makePieChart(data) {
 
     //append g element (.arc)
     const g = svg.selectAll(".arc")
-        .data(pie(data))
-        .enter().append('g')
-        .attr("class", "arc");
+        .data(pie(data)) // data geven aan de die() functie
+        .enter().append('g') // g genareren 
+        .attr("class", "arc"); //  class toevoegen aan de g
 
     // append path to g(.arc)
     g.append("path")
         .attr("d", arc)
         .style("fill", function (d) {
-            return color(d.data.categoryLabel)
+            return color(d.data.categoryLabel) // color toevoegenaan elke path in de arc
         })
-        .transition()
+        .transition() // animeren
         .ease(d3.easeLinear)
         .duration(2000)
-        .attrTween("d", pieTween);
+        .attrTween("d", pieTween); // functie die zorgt dat alles op 0 staat
 
     //appen the text (labels)
     g.append('text')
-        .attr('transform', 'translate(0, 30)')
+        .attr('transform', 'translate(0, 30)') // positie voor de text label
         .attr('class', 'label')
-        .attr('text-anchor', 'middle')
+        .attr('text-anchor', 'middle') // text centereren 
         .attr('font-size', '10')
         .attr("dy", ".35em")
         .text(function (d) {
             return d.data.categoryLabel;
-        });
+        }); // data geven aan de text
 
     // aantal objecten in het middle
-    g.append('text')
-        .attr("class", "aantalObjecten")
-        .attr('text-anchor', 'middle')
+    g.append('text') 
+        .attr("class", "aantalObjecten") // class toevoegen
+        .attr('text-anchor', 'middle') // text centereren 
         .attr('font-size', '28')
         .attr("dy", ".35em")
         .text(function (d) {
             return d.data.countObj;
-        });
+        }); // data geven aan de text
 }
 ```
 Om de animatie te laten werken moet ik eerst alle waardes op 0 zetten zodat de transition werkt.
