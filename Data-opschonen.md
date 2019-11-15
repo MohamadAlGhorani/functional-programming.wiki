@@ -39,14 +39,20 @@ Deze regex is hexcode color regex.
 Nadat ik de data heb gefilterd wilde ik ```#``` toevoegen bij de data die geen ```#``` heeft zodat mij  resultaat consistent kan zijn.
 Om dat te doen heb ik ```.map()``` gebruikt om door de gefilterd data te lopen. Daarna heb ik ```.charAt()``` methode gebruikt om de eerste character te kunnen selecteren en te checken of die een ```#``` is of niet. deze check heb ik gedaan door ```? :``` te gebruiken. Als er geen ```#``` is heb ik de ```#``` toegevoegd aan het begin van elke item van de gefilterd data anders zet ik de item terug.
 ```javascript
+
 function niceData(data) {
+    const dataString = data.map(item => item
+        .toString()
+        .toUpperCase()
+    )
+    return transformData(dataString)
+}
+
+function transformData(data) {
     const newData = data
-        .map(item => item
-            .toString()
-            .toUpperCase()
-        )
         .filter(item => item !== "" && (/^((0x){0,1}|#{0,1})([0-9A-F]{8}|[0-9A-F]{6})$/).test(item))
         .map((char) => char.charAt(0) !== "#" ? item = "#" + char : char);
+    console.log(newData)
     return newData
 }
 ```
